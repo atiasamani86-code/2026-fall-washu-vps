@@ -35,5 +35,39 @@
         <li><a href="project2/index.html">P2. The Food Archive</a></li>
         <li>P3. Standby Mode</li>
     </ul>
+ <div>
+  <button onclick="setMode('day')">☀️</button>
+  <button onclick="setMode('night')">🌙</button>
+</div>
+
+<script>
+  function setMode(mode) {
+    if (mode === 'night') {
+      document.body.classList.add('night');
+    } else {
+      document.body.classList.remove('night');
+    }
+  }
+</script>
+
+<style>
+  .night {
+    background-color: #20252B;
+    color: white;
+  }
+
+  .night a {
+    color: #C9D8FF;
+  }
+
+  button {
+    background: none;
+    border: none;
+    font-size: 25px;
+    cursor: pointer;
+    padding: 8px;
+  }
+</style>
+   
 </body>
 </html>
