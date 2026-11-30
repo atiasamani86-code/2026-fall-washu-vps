@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pomodoro Garden</title>
+
+    <style>
+        body {
+            background: white;
+            color: #444;
+            font-family: Arial, sans-serif;
+            text-align: center;
+        }
+
+        #timer {
+            border: 1px solid;
+            border-radius: 50%;
+            width: 150px;
+            height: 150px;
+            line-height: 150px;
+            font-size: 40px;
+            margin: 20px auto;
+        }
+
+        #plant {
+            font-size: 60px;
+            height: 80px;
+            line-height: 80px;
+            margin-bottom: 0;
+        }
+
+        hr {
+            width: 80%;
+            border: none;
+            border-top: 1px solid;
+        }
+
+        button {
+            background: transparent;
+            color: inherit;
+            border: 1px solid;
+            border-radius: 20px;
+            padding: 8px 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .night {
+            background: black;
+            color: #e8df75;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2 id="status">Standby</h2>
+
+    <div id="timer">25:00</div>
+
+    <div id="plant">🟤</div>
+
+    <hr>
+
+    <button id="control" onclick="start()">Start</button>
+
+    <button onclick="night()">☀️ / 🌙</button>
+
+    <script>
+        let time = 1500;
+        let timer;
+        let running = false;
+        let mode = "focus";
+
+        function start() {
+
+            if (running == true) {
+                clearInterval(timer);
+                running = false;
+                document.getElementById("control").innerHTML = "Resume";
+                return;
+            }
+
+            if (time == 0) {
+                if (mode == "focus") {
+                    mode = "break";
+                    time = 300;
+                } else {
+                    mode = "focus";
+                    time = 1500;
+                }
+            }
+
+            running = true;
+            document.getElementById("control").innerHTML = "Pause";
+
+            if (mode == "focus") {
+                document.getElementById("status").innerHTML = "Focus";
+            } else {
+                document.getElementById("status").innerHTML = "Break";
+            }
+
+            update();
+
+            timer = setInterval(function() {
+
+                time = time - 1;
+                update();
+
+                if (time == 0) {
+                    clearInterval(timer);
+                    running = false;
+
+                    if (mode == "focus") {
+                        document.getElementById("status").innerHTML = "Focus Complete";
+                        document.getElementById("control").innerHTML = "Break";
+                    } else {
+                        document.getElementById("status").innerHTML = "Break Complete";
+                        document.getElementById("control").innerHTML = "Start";
+                    }
+                }
+
+            }, 1000);
+        }
+
+        function update() {
+            let minutes = Math.floor(time / 60);
+            let seconds = time % 60;
+
+            document.getElementById("timer").innerHTML =
+                String(minutes).padStart(2, "0") + ":" +
+                String(seconds).padStart(2, "0");
+
+            if (mode == "break") {
+                document.getElementById("plant").innerHTML = "🌺";
+            } else if (time == 0) {
+                document.getElementById("plant").innerHTML = "🌿";
+            } else if (time < 750) {
+                document.getElementById("plant").innerHTML = "🌿";
+            } else {
+                document.getElementById("plant").innerHTML = "🌱";
+            }
+        }
+
+        function night() {
+            document.body.classList.toggle("night");
+        }
+    </script>
+
+</body>
+</html>
