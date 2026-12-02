@@ -37,8 +37,8 @@
       <li><a href="project3/index.html">P3. Standby Mode</a></li>  
     </ul>
  <div>
-  <button onclick="setMode('day')">☀️</button>
-  <button onclick="setMode('night')">🌙</button>
+  <button id="day" onclick="setMode('day')">☀️</button>
+<button id="night" onclick="setMode('night')">🌙</button>
 </div>
 
 <script>
@@ -68,6 +68,21 @@
     cursor: pointer;
     padding: 8px;
   }
+button#day, button#night {
+    border: 2px solid transparent;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+}
+
+body:not(.night) #day {
+    border-color: black;
+}
+
+body.night #night {
+    border-color: white;
+}
 </style>
    
 </body>
