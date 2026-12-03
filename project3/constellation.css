@@ -1,0 +1,100 @@
+body {
+    background: #f6f1e7;
+    color: #333333;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    gap: 40px;
+}
+
+.timer-section {
+    text-align: center;
+}
+
+#timer {
+    border: 1px solid;
+    border-radius: 50%;
+    width: 180px;
+    height: 180px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 45px;
+    font-weight: normal;
+}
+
+.sky-section {
+    width: 320px;
+    text-align: center;
+}
+
+#sky {
+    height: 220px;
+    position: relative;
+}
+
+button {
+    background: none;
+    color: inherit;
+    border: 1px solid;
+    border-radius: 20px;
+    padding: 8px 16px;
+    cursor: pointer;
+}
+
+.controls {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+}
+
+.night {
+    background: #142344;
+    color: #f4e3b2;
+}
+
+#day, #night {
+    border: 1px solid transparent;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+}
+
+body:not(.night) #day {
+    border-color: currentColor;
+}
+
+body.night #night {
+    border-color: currentColor;
+}
+.star {
+    position: absolute;
+    color: #b49a58;
+    font-size: 20px;
+}
+
+.night .star {
+    color: #ffe6a0;
+    text-shadow: 0 0 10px #ffe6a0;
+}
+.star {
+    position: absolute;
+    color: #b49a58;
+    font-size: 20px;
+}
+
+.night .star {
+    color: #ffe6a0;
+    text-shadow: 0 0 10px #ffe6a0;
+}
+.star {
+    transform: translate(-50%, -50%);
+}

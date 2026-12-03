@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Growing Constellations</title>
+    <link rel="stylesheet" href="constellation.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="timer-section">
+            <p id="status">Ready to focus</p>
+
+            <h1 id="timer">25:00</h1>
+
+            <button id="start">Start</button>
+            <button id="pause">Pause</button>
+            <button id="reset">Reset</button>
+        </div>
+
+        <div class="sky-section">
+            <p>Collected stars: <span id="count">0</span></p>
+
+            <div id="sky"></div>
+
+            <p id="message">Your sky begins here.</p>
+            <p>Every 25-minute focus session adds a star.</p>
+        </div>
+
+        <div class="controls">
+            <button id="day">☀️</button>
+            <button id="night">🌙</button>
+            <button id="idle">Clock</button>
+        </div>
+
+    </div>
+
+    <script src="constellation.js"></script>
+
+</body>
+</html>
